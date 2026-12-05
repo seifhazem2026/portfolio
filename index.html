@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيف حازم — مطوّر تطبيقات أندرويد</title>
+<meta name="description" content="بورتفوليو سيف حازم: خمسة تطبيقات أندرويد — نسيم الوحي، كلمة، دفتر الباحث، Dominion Wars، وينبوع الوحي — ومتجر Vibe Store.">
+<link rel="icon" href="assets/icons/naseem.png">
+<style>
+  @font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+  @font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+  @font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+
+  :root{
+    --bg:#080D18;
+    --card:#0F1729;
+    --card2:#131D33;
+    --line:rgba(255,255,255,.08);
+    --text:#E9EFFA;
+    --muted:#9AA9C4;
+    --accent:#3DDC97;
+    --accent2:#4C8DFF;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 85% -10%, rgba(76,141,255,.16), transparent 60%),
+      radial-gradient(700px 420px at 5% 5%, rgba(61,220,151,.12), transparent 60%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- hero ---------- */
+  header{padding:64px 0 40px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14px;font-weight:500;color:#B8F5D6;
+    background:rgba(61,220,151,.10);
+    border:1px solid rgba(61,220,151,.28);
+    padding:6px 14px;border-radius:999px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+  h1{font-size:46px;line-height:1.25;margin:20px 0 6px;font-weight:700;letter-spacing:-.5px}
+  .role{font-size:20px;font-weight:500;color:#C9D6EC;margin:0}
+  .lede{font-size:17px;color:var(--muted);max-width:620px;margin:16px 0 0}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:12px 22px;border-radius:12px;font-size:16px;font-weight:500;
+    text-decoration:none;border:1px solid transparent;transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(135deg,#3DDC97,#25B7A0);color:#04150F;font-weight:700}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border-color:var(--line)}
+
+  .hero{display:grid;gap:30px;align-items:center}
+  .hero-media{display:none}
+  .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .stat{
+    flex:1 1 150px;background:rgba(255,255,255,.03);border:1px solid var(--line);
+    border-radius:14px;padding:14px 18px;
+  }
+  .stat b{display:block;font-size:26px;line-height:1.2;color:#fff}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  section{padding:34px 0}
+  h2{font-size:28px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted);margin:0 0 26px;font-size:16px}
+
+  /* ---------- app cards ---------- */
+  .apps{display:grid;grid-template-columns:1fr;gap:22px}
+  .app{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:20px;padding:22px;
+    display:grid;grid-template-columns:1fr;gap:18px;
+  }
+  .app-head{display:flex;gap:16px;align-items:flex-start}
+  .icon{
+    width:64px;height:64px;border-radius:16px;flex:0 0 64px;
+    box-shadow:0 8px 22px rgba(0,0,0,.45);background:#0A1120;object-fit:cover;
+  }
+  .app h3{font-size:22px;margin:0;line-height:1.4;font-weight:700}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:12.5px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#B9C6DE;border:1px solid var(--line)}
+  .tag.live{background:rgba(61,220,151,.12);color:#9BF0C8;border-color:rgba(61,220,151,.3)}
+  .tag.soon{background:rgba(255,196,84,.12);color:#FFD79A;border-color:rgba(255,196,84,.3)}
+  .tagline{color:#CBD7EB;font-size:16px;margin:10px 0 0;font-weight:500}
+
+  ul.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  ul.feat li{position:relative;padding-inline-start:22px;color:#C2CFE4;font-size:15.5px}
+  ul.feat li::before{
+    content:"";position:absolute;inset-inline-start:4px;top:12px;
+    width:7px;height:7px;border-radius:2px;background:var(--accent);opacity:.85;
+  }
+
+  .shots{display:grid;gap:10px}
+  .shots.phone{grid-template-columns:repeat(3,1fr)}
+  .shots.wide{grid-template-columns:repeat(2,1fr)}
+  .shots img{
+    width:100%;display:block;border-radius:12px;border:1px solid var(--line);
+    background:#0A1120;object-fit:cover;
+  }
+  .shots.phone img{aspect-ratio:9/19.5}
+  .shots.wide img{aspect-ratio:16/9}
+
+  .app-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+  .stack{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12.5px;padding:4px 11px;border-radius:8px;background:rgba(76,141,255,.10);color:#B9D0FF;border:1px solid rgba(76,141,255,.22)}
+  .dl{
+    text-decoration:none;font-size:15px;font-weight:500;color:#04150F;
+    background:linear-gradient(135deg,#3DDC97,#25B7A0);
+    padding:9px 18px;border-radius:10px;white-space:nowrap;
+  }
+  .dl.muted{background:transparent;color:var(--muted);border:1px dashed var(--line);font-weight:400}
+
+  .app.soon{border-style:dashed;background:linear-gradient(180deg,rgba(19,29,51,.6),rgba(15,23,41,.6))}
+  .plan{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .plan-title{font-weight:700;font-size:15px;color:#D7E3F6;margin-bottom:10px}
+  .plan ol{margin:0;padding-inline-start:20px;display:grid;gap:8px;color:#C2CFE4;font-size:15px}
+  .step{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#C2CFE4}
+  .step + .step{margin-top:9px}
+  .n{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(61,220,151,.15);color:#9BF0C8;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:4px}
+
+  /* ---------- store ---------- */
+  .store{
+    display:grid;grid-template-columns:1fr;gap:20px;align-items:center;
+    background:linear-gradient(135deg,rgba(76,141,255,.14),rgba(61,220,151,.10));
+    border:1px solid rgba(76,141,255,.25);border-radius:22px;padding:26px;
+  }
+  .store-top{display:flex;gap:16px;align-items:center}
+  .store h3{margin:0;font-size:22px}
+  .store p{margin:10px 0 0;color:#C6D3E8;font-size:16px}
+
+  /* ---------- skills / footer ---------- */
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 0 50px;color:var(--muted);font-size:15px}
+  footer a{color:#CFE0FF;text-decoration:none;border-bottom:1px dotted rgba(207,224,255,.4)}
+  .contact{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:14px}
+
+  @media (min-width:820px){
+    h1{font-size:56px}
+    .hero{grid-template-columns:1fr 360px;gap:40px}
+    .hero-media{
+      display:flex;justify-content:center;align-items:center;height:330px;position:relative;
+    }
+    .hero-media::before{
+      content:"";position:absolute;inset:auto 10% 0 10%;height:60%;
+      background:radial-gradient(closest-side,rgba(61,220,151,.22),transparent);filter:blur(8px);
+    }
+    .hero-media img{
+      width:132px;aspect-ratio:9/19.5;object-fit:cover;border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative;
+    }
+    .hero-media .ph1{transform:rotate(-7deg) translateY(12px);margin-inline-end:-30px}
+    .hero-media .ph2{transform:translateY(-4px);z-index:2;border-color:rgba(61,220,151,.35)}
+    .hero-media .ph3{transform:rotate(7deg) translateY(12px);margin-inline-start:-30px}
+    .app.soon .plan{grid-column:2;grid-row:1/span 2}
+    .app{grid-template-columns:1.05fr .95fr;align-items:start}
+    .app-head,.app .feat{grid-column:1}
+    .app .shots{grid-column:2;grid-row:1/span 2}
+    .app-foot{grid-column:1/-1}
+    .store{grid-template-columns:auto 1fr auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="hero">
+   <div class="hero-text">
+    <span class="badge"><span class="dot"></span> متاح للعمل عن بُعد</span>
+    <h1>سيف حازم</h1>
+    <p class="role">مطوّر تطبيقات أندرويد</p>
+    <p class="lede">
+      بأبني تطبيقات أندرويد كاملة من أول الفكرة لحد ما تتنزّل على موبايل المستخدم: الواجهة، المنطق،
+      الصوت، التخزين، والتحديثات. كل تطبيق هنا شغّال فعلاً على أجهزة ناس، ومجاني بدون إعلانات.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/seifhazem2026/vibe-store/releases/download/store/VibeStore-1.4.0.apk">حمّل الستور</a>
+      <a class="btn btn-ghost" href="https://github.com/seifhazem2026">GitHub</a>
+      <a class="btn btn-ghost" href="mailto:seifhazem2026@gmail.com">كلّمني</a>
+    </div>
+   </div>
+   <div class="hero-media">
+     <img class="ph1" src="assets/shots/naseem1.jpg" alt="نسيم الوحي">
+     <img class="ph2" src="assets/shots/kalima2.jpg" alt="كلمة">
+     <img class="ph3" src="assets/shots/daftar1.jpg" alt="دفتر الباحث">
+   </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>5</b><span>تطبيقات</span></div>
+    <div class="stat"><b>4</b><span>جاهزة للتحميل الآن</span></div>
+    <div class="stat"><b>1</b><span>متجر تطبيقات خاص</span></div>
+    <div class="stat"><b>0</b><span>إعلانات أو اشتراكات</span></div>
+  </div>
+</header>
+
+<section class="wrap" id="apps">
+  <h2>التطبيقات</h2>
+  <p class="sub">كل تطبيق مبني بـAndroid + WebView وجافاسكريبت خالص من غير أي فريمورك، وواجهة عربية أولاً.</p>
+
+  <div class="apps">
+
+    <!-- Naseem -->
+    <article class="app">
+      <div class="app-head">
+        <img class="icon" src="assets/icons/naseem.png" alt="أيقونة نسيم الوحي">
+        <div>
+          <h3>نسيم الوحي</h3>
+          <div class="tags"><span class="tag">ديني</span><span class="tag live">الإصدار 4.0</span><span class="tag">12 ميجا</span></div>
+          <p class="tagline">مصحف كامل بالتفسير، والسيرة صوتية، والأذان بيصحّي من النوم.</p>
+        </div>
+      </div>
+      <ul class="feat">
+        <li>مصحف عثماني كامل 604 صفحة مع تفسير الميسّر لكل آية، وعلامة «هنا وقفت».</li>
+        <li>السيرة النبوية صوتية كاملة وقصص الأنبياء، بحزم صوت تتحمّل وتتمسح من جوه التطبيق.</li>
+        <li>مواقيت الصلاة وأذان بيشتغل زي المنبّه حتى على الصامت، وقبلة، وأذكار، وتسميع بالميكروفون.</li>
+      </ul>
+      <div class="shots phone">
+        <img src="assets/shots/naseem1.jpg" alt="شاشة من نسيم الوحي">
+        <img src="assets/shots/naseem2.jpg" alt="شاشة من نسيم الوحي">
+        <img src="assets/shots/naseem4.jpg" alt="شاشة من نسيم الوحي">
+      </div>
+      <div class="app-foot">
+        <div class="stack"><span class="chip">Android (Java)</span><span class="chip">WebView</span><span class="chip">JavaScript</span><span class="chip">صوتيات أوفلاين</span></div>
+        <a class="dl" href="https://github.com/seifhazem2026/vibe-store/releases/download/naseem-v4.0/naseem-4.0.apk">تحميل APK</a>
+      </div>
+    </article>
+
+    <!-- Kalima -->
+    <article class="app">
+      <div class="app-head">
+        <img class="icon" src="assets/icons/kalima.png" alt="أيقونة كلمة">
+        <div>
+          <h3>كلِمة</h3>
+          <div class="tags"><span class="tag">تعليم</span><span class="tag live">الإصدار 0.44</span><span class="tag">39 ميجا</span></div>
+          <p class="tagline">تعلّم الإنجليزي من A1 لـC2 بمسار مقفول و5000 كلمة.</p>
+        </div>
+      </div>
+      <ul class="feat">
+        <li>اختبار تحديد مستوى، ومسار مقفول مايفتحش الوحدة غير لما تعدّي اللي قبلها.</li>
+        <li>90 درس قواعد و1350 سؤال، 60 قصة، 30 مشهد محادثة، وقاموس وصور.</li>
+        <li>تكرار متباعد، تصحيح نطق بالميكروفون، إملاء، ومراجعة قبل النوم.</li>
+      </ul>
+      <div class="shots phone">
+        <img src="assets/shots/kalima1.jpg" alt="شاشة من كلمة">
+        <img src="assets/shots/kalima2.jpg" alt="شاشة من كلمة">
+        <img src="assets/shots/kalima3.jpg" alt="شاشة من كلمة">
+      </div>
+      <div class="app-foot">
+        <div class="stack"><span class="chip">Android (Java)</span><span class="chip">WebView</span><span class="chip">JavaScript</span><span class="chip">محرّك SRS</span></div>
+        <a class="dl" href="https://github.com/seifhazem2026/vibe-store/releases/download/kalima-v0.44/kalima-0.44.apk">تحميل APK</a>
+      </div>
+    </article>
+
+    <!-- Daftar -->
+    <article class="app">
+      <div class="app-head">
+        <img class="icon" src="assets/icons/daftar.png" alt="أيقونة دفتر الباحث">
+        <div>
+          <h3>دفتر الباحث</h3>
+          <div class="tags"><span class="tag">إنتاجية</span><span class="tag live">الإصدار 1.2</span><span class="tag">0.3 ميجا</span></div>
+          <p class="tagline">رفيق الباحث: مراجع بتوثيق، محاضرات بتسجيل، ومهام — كل ده أوفلاين.</p>
+        </div>
+      </div>
+      <ul class="feat">
+        <li>مكتبة بمجلد لكل موضوع، ومراجع بتتوثّق APA 7 أو هارفارد أو حواشي بترتيب تلقائي.</li>
+        <li>بترفع ملف Word فيطلعلك مراجع مرتبة وتصدّرها PDF، وكمان عروض تقديمية من قوالب.</li>
+        <li>محاضرات بتتسجّل من جوه التطبيق وتتحوّل نص وأسئلة، ومهام بمواعيد وتذكير.</li>
+      </ul>
+      <div class="shots phone">
+        <img src="assets/shots/daftar1.jpg" alt="شاشة من دفتر الباحث">
+        <img src="assets/shots/daftar2.jpg" alt="شاشة من دفتر الباحث">
+        <img src="assets/shots/daftar4.jpg" alt="شاشة من دفتر الباحث">
+      </div>
+      <div class="app-foot">
+        <div class="stack"><span class="chip">Android (Java)</span><span class="chip">WebView</span><span class="chip">JavaScript</span><span class="chip">معالجة Word/PDF داخلياً</span></div>
+        <a class="dl" href="https://github.com/seifhazem2026/vibe-store/releases/download/daftar-v1.2/daftar-1.2.apk">تحميل APK</a>
+      </div>
+    </article>
+
+    <!-- Dominion Wars -->
+    <article class="app">
+      <div class="app-head">
+        <img class="icon" src="assets/icons/dominionwars.png" alt="أيقونة Dominion Wars">
+        <div>
+          <h3>Dominion Wars</h3>
+          <div class="tags"><span class="tag">ألعاب</span><span class="tag live">الإصدار 5.5</span><span class="tag">34.5 ميجا</span></div>
+          <p class="tagline">لعبة حرب وبناء قرية أونلاين، بمحرّك رسم مكتوب من الصفر.</p>
+        </div>
+      </div>
+      <ul class="feat">
+        <li>بناء قرية وتطوير مبانٍ ولفلات، وتدريب جيوش ومعارك أونلاين مع الأصدقاء.</li>
+        <li>محرّك رسم على HTML5 Canvas من غير أي محرّك ألعاب جاهز، بأنيميشن وحدات وأبطال.</li>
+        <li>حسابات وحفظ على السحابة، قرية ليل، تعويذات وآلات حصار، وواجهة عربي/إنجليزي/ألماني/فرنسي.</li>
+      </ul>
+      <div class="shots wide">
+        <img src="assets/shots/dw5.jpg" alt="شاشة من Dominion Wars">
+        <img src="assets/shots/dw2.jpg" alt="شاشة من Dominion Wars">
+      </div>
+      <div class="app-foot">
+        <div class="stack"><span class="chip">JavaScript</span><span class="chip">HTML5 Canvas</span><span class="chip">WebView</span><span class="chip">Supabase</span></div>
+        <a class="dl" href="https://github.com/seifhazem2026/vibe-store/releases/download/dominionwars-v5.5/dominionwars-5.5.apk">تحميل APK</a>
+      </div>
+    </article>
+
+    <!-- Yanbou -->
+    <article class="app soon">
+      <div class="app-head">
+        <img class="icon" src="assets/icons/yanbou.svg" alt="أيقونة ينبوع الوحي" onerror="this.style.display='none'">
+        <div>
+          <h3>ينبوع الوحي</h3>
+          <div class="tags"><span class="tag">ديني</span><span class="tag soon">قيد التطوير</span></div>
+          <p class="tagline">تسأل سؤال، والجواب من مصادر موثوقة بمصدره — من غير فتوى من نفسه.</p>
+        </div>
+      </div>
+      <ul class="feat">
+        <li>سؤال بالكتابة أو بالصوت، والبحث في مواقع الفتوى والحديث المعتمدة فقط.</li>
+        <li>كل جواب معاه اسم المصدر ولينكه، والتطبيق مايفتيش ولا يخترع.</li>
+        <li>متوقّف لحد ما تصاريح استخدام المحتوى تخلص من دار الإفتاء والدرر السنية.</li>
+      </ul>
+      <div class="plan">
+        <div class="plan-title">خطة الإطلاق</div>
+        <div class="step"><span class="n">1</span><span>تصاريح استخدام المحتوى من دار الإفتاء والدرر السنية.</span></div>
+        <div class="step"><span class="n">2</span><span>بناء محرك البحث والجواب مع ذكر المصدر في كل رد.</span></div>
+        <div class="step"><span class="n">3</span><span>إصدار تجريبي على Vibe Store.</span></div>
+      </div>
+      <div class="app-foot">
+        <div class="stack"><span class="chip">Android</span><span class="chip">WebView</span><span class="chip">JavaScript</span><span class="chip">بحث بمصادر موثّقة</span></div>
+        <span class="dl muted">مش متاح للتحميل بعد</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap" id="store">
+  <div class="store">
+    <img class="icon" src="assets/icons/vibestore.png" alt="أيقونة Vibe Store">
+    <div>
+      <h3>Vibe Store — متجر تطبيقاتي</h3>
+      <p>متجر واحد فيه كل التطبيقات دي: تنزيل وتحديث من مكان واحد، استكمال التحميل لو النت قطع،
+        ورسالة خطأ واضحة بالعربي لو التثبيت فشل. مجاني بالكامل.</p>
+    </div>
+    <a class="btn btn-primary" href="https://github.com/seifhazem2026/vibe-store/releases/download/store/VibeStore-1.4.0.apk">حمّل الستور</a>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>اللي بشتغل بيه</h2>
+  <p class="sub">أدوات بسيطة، شغل عليها كل حاجة من الأول للآخر.</p>
+  <div class="skills">
+    <span class="chip">Android (Java)</span>
+    <span class="chip">WebView</span>
+    <span class="chip">JavaScript</span>
+    <span class="chip">HTML / CSS</span>
+    <span class="chip">HTML5 Canvas</span>
+    <span class="chip">واجهات عربية RTL</span>
+    <span class="chip">تخزين أوفلاين</span>
+    <span class="chip">Supabase</span>
+    <span class="chip">Git / GitHub</span>
+    <span class="chip">تصميم أيقونات وواجهات</span>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="contact">
+    <a class="btn btn-ghost" href="mailto:seifhazem2026@gmail.com">seifhazem2026@gmail.com</a>
+    <a class="btn btn-ghost" href="https://github.com/seifhazem2026">github.com/seifhazem2026</a>
+  </div>
+  <div>© 2026 سيف حازم — كل التطبيقات من تطويري.</div>
+</footer>
+
+</body>
+</html>
